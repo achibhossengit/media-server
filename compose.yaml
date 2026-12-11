@@ -1,0 +1,29 @@
+
+services:
+  pinchflat:
+#    image: ghcr.io/kieraneglin/pinchflat:latest
+    image: ghcr.io/thebadfella/pinchflat-ngx:latest
+    container_name: pinchflat
+    user: "1000:1000"
+    environment:
+      TZ: Asia/Dhaka
+    ports:
+      - "8097:8945"
+    volumes:
+      - ./pinchflat:/config
+      - /mnt/media/youtube:/downloads
+    restart: unless-stopped
+
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    user: "1000:1000"
+    ports:
+      - "8096:8096/tcp"
+      - "7359:7359/udp"
+    volumes:
+      - ./jellyfin/config:/config
+      - ./jellyfin/cache:/cache
+      - /mnt/media/youtube:/media:ro
+    restart: unless-stopped
+
